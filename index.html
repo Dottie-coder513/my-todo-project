@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    /* Page styling */
+    body {
+      font-family: Arial, sans-serif; /* Set font */
+      background-color: #f2f2f2; /* Light gray background */
+      padding: 30px; /* Add space around content */
+      background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80'); /* Background image */
+      border-radius: 10px; /* Rounded edges */
+      width: 90%; /* Page width */
+      text-align: center; /* Center all text */
+    }
+
+    h2 {
+      color: #333; /* Dark gray heading */
+    }
+
+    /* Input box styling */
+    input {
+      padding: 10px; /* Inner space */
+      width: 200px; /* Width of input */
+      border-radius: 5px; /* Rounded corners */
+      border: 1px solid #ccc; /* Gray border */
+    }
+
+    /* Button styling */
+    button {
+      padding: 10px 15px;
+      border: none;
+      background-color: #4CAF50; /* Green color */
+      color: white; /* White text */
+      border-radius: 5px;
+      cursor: pointer; /* Pointer on hover */
+    }
+
+    button:hover {
+      background-color: #45a049; /* Darker green on hover */
+    }
+
+    /* List styling */
+    ul {
+      margin-top: 20px;
+      padding-left: 0; /* Remove default padding */
+      list-style-type: none; /* Remove bullets */
+    }
+
+    li {
+      background-color: white; /* White task box */
+      padding: 10px; /* Inner space */
+      margin-bottom: 5px; /* Space between tasks */
+      border-radius: 5px; /* Rounded corners */
+      cursor: pointer; /* Pointer on hover */
+      transition: background-color 0.2s; /* Smooth hover effect */
+    }
+
+    li:hover {
+      background-color: #e6e6e6; /* Light gray on hover */
+    }
+
+    /* Completed task style */
+    li.completed {
+      text-decoration: line-through; /* Strike through text */
+      color: gray; /* Gray text color */
+    }
+  </style>
+  <title>To-Do List</title>
+</head>
+<body>
+  <h2>To-Do List</h2>
+
+  <!-- Input field for task -->
+  <input type="text" id="taskInput" placeholder="Enter task">
+  <!-- Add button -->
+  <button onclick="addTask()">Add</button>
+
+  <!-- Task list container -->
+  <ul id="list"></ul>
+
+  <script>
+    function addTask() {
+      // Get the input element
+      let input = document.getElementById("taskInput");
+      // Get the value entered by the user
+      let task = input.value;
+
+      // Check if input is empty
+      if (task === "") {
+        alert("Please enter a task"); // Alert user
+        return; // Stop function
+      }
+
+      // Create a new list item element
+      let li = document.createElement("li");
+      li.innerText = task; // Set task text
+
+      // Click on task to mark as completed
+      li.onclick = function() {
+        li.classList.toggle("completed"); // Toggle completed class
+      };
+
+      // Double-click on task to delete it
+      li.ondblclick = function() {
+        li.remove(); // Remove task from list
+      };
+
+      // Append the new task to the task list
+      document.getElementById("list").appendChild(li);
+
+      // Clear input box
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
